@@ -1,0 +1,38 @@
+.movie-container {
+    display: flex; 
+    align-items: flex-start; 
+    gap: 20px;
+}
+
+.movie-poster {
+    max-width: 250px; 
+    height: auto; 
+}
+
+.movie-description {
+    flex: 1;
+}
+
+.movie-description h2 {
+    margin-top: 0;
+}
+
+.movie-info p {
+    margin-bottom: 10px;
+}
+
+.movie-info strong {
+    margin-right: 2px;
+}
+
+textarea.form-control {
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin-top: 10px; 
+}
+
+label {
+    margin-top: 10px;
+}

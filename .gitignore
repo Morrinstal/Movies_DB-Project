@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# VS Code
+.vscode/
+
+# Django
+db.sqlite3
+*.sqlite3
+
+# Uploaded/media files
+media/
+
+# DB connection / local SQL session files
+Movies_DB_connection.session.sql
+*.session.sql
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
