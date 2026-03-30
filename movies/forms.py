@@ -6,7 +6,7 @@ class MovieForm(forms.ModelForm):
         queryset=Genre.objects.all(),
         widget=forms.CheckboxSelectMultiple,
         required=True,
-        label="Выберите жанры"
+        label="Choose genres"
     )
 
     class Meta:

@@ -2,17 +2,17 @@
 
 {% block content %}
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1>Фильмы</h1>
+        <h1>Films</h1>
         <div class="d-flex">
             <form method="get" class="d-flex">
-                <label for="sort_by" class="me-2">Сортировать по:</label>
+                <label for="sort_by" class="me-2">Sort by:</label>
                 <select name="sort_by" id="sort_by" class="form-control d-inline-block w-auto">
-                    <option value="rating" {% if request.GET.sort_by == 'rating' %}selected{% endif %}>Рейтинг</option>
-                    <option value="release_date" {% if request.GET.sort_by == 'release_date' %}selected{% endif %}>Дата создания</option>
+                    <option value="rating" {% if request.GET.sort_by == 'rating' %}selected{% endif %}>Rating</option>
+                    <option value="release_date" {% if request.GET.sort_by == 'release_date' %}selected{% endif %}>Date of creation</option>
                 </select>
-                <button type="submit" class="btn btn-primary ms-2">Сортировать</button>
+                <button type="submit" class="btn btn-primary ms-2">Sort</button>
             </form>
-            <a href="{% url 'add_movie' %}" class="btn btn-success ms-3">Добавить фильм</a>
+            <a href="{% url 'add_movie' %}" class="btn btn-success ms-3">Add a film</a>
         </div>
     </div>
     <div class="row">
@@ -26,13 +26,13 @@
                     {% endif %}
                     <div class="card-body">
                         <h5 class="card-title">{{ movie.title }}</h5>
-                        <div class="card-text"><strong>Дата выхода:</strong> {{ movie.release_date }}</div>
-                        <div class="card-text"><strong>Страна:</strong> {{ movie.country }}</div>
-                        <div class="card-text"><strong>Рейтинг:</strong> {{ movie.rating }}</div>
+                        <div class="card-text"><strong>Release date:</strong> {{ movie.release_date }}</div>
+                        <div class="card-text"><strong>Country:</strong> {{ movie.country }}</div>
+                        <div class="card-text"><strong>Rating:</strong> {{ movie.rating }}</div>
                         <div class="d-flex justify-content-between mt-2">
-                            <a href="{% url 'movie_detail' movie.id %}" class="btn btn-primary btn-sm w-100 mx-1 text-center">Подробнее</a>
-                            <a href="{% url 'edit_movie' movie.id %}" class="btn btn-warning btn-sm w-100 mx-1 text-center">Изменить</a>
-                            <a href="{% url 'delete_movie' movie.id %}" class="btn btn-danger btn-sm w-100 mx-1 text-center">Удалить</a>
+                            <a href="{% url 'movie_detail' movie.id %}" class="btn btn-primary btn-sm w-100 mx-1 text-center">Info</a>
+                            <a href="{% url 'edit_movie' movie.id %}" class="btn btn-warning btn-sm w-100 mx-1 text-center">Change</a>
+                            <a href="{% url 'delete_movie' movie.id %}" class="btn btn-danger btn-sm w-100 mx-1 text-center">Delete</a>
                         </div>
                     </div>
                 </div>

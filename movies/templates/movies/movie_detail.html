@@ -8,17 +8,17 @@
         <img src="{{ movie.poster.url }}" alt="{{ movie.title }}" class="movie-poster">
         <div class="movie-description">
             <div class="movie-info">
-                <p><strong>Дата выхода:</strong> {{ movie.release_date }}</p>
-                <p><strong>Страна:</strong> {{ movie.country }}</p>
-                <p><strong>Рейтинг:</strong> {{ movie.rating }}</p>
+                <p><strong>Release date:</strong> {{ movie.release_date }}</p>
+                <p><strong>Country:</strong> {{ movie.country }}</p>
+                <p><strong>Rating:</strong> {{ movie.rating }}</p>
 
-                <p><strong>Жанры:</strong> 
+                <p><strong>Genres:</strong> 
                     {% for genre in movie.genres.all %}
                         {{ genre.name }}{% if not forloop.last %}, {% endif %}
                     {% endfor %}
                 </p>
 
-                <strong>Описание: </strong>
+                <strong>Description: </strong>
                 <p>{{ movie.description }}</p>
             </div>
         </div>
@@ -27,26 +27,26 @@
     <form method="POST" action="{% url 'add_review' movie.id %}">
         {% csrf_token %}
         <div class="form-group">
-            <label for="text"><strong>Текст отзыва:</strong></label>
+            <label for="text"><strong>Review text:</strong></label>
             <textarea class="form-control" id="text" name="text" required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Добавить отзыв</button>
-        <a href="{% url 'movie_list' %}" class="btn btn-danger">Назад</a>
+        <button type="submit" class="btn btn-primary">Add a review</button>
+        <a href="{% url 'movie_list' %}" class="btn btn-danger">Back</a>
     </form>
 
-    <h3>Отзывы ({{ movie.reviews.count }})</h3>
+    <h3>Reviews ({{ movie.reviews.count }})</h3>
     <div class="reviews">
         {% for review in movie.reviews.all %}
             <div class="card mb-3">
                 <div class="card-body">
                     <h5 class="card-title">{{ review.username }}</h5>
                     <p class="card-text">{{ review.text }}</p>
-                    <p class="text-muted">Отзыв добавлен: {{ review.created_at }}</p>
-                    <a href="{% url 'delete_review' review.id %}" class="btn btn-danger">Удалить отзыв</a>
+                    <p class="text-muted">Review was successfully added: {{ review.created_at }}</p>
+                    <a href="{% url 'delete_review' review.id %}" class="btn btn-danger">Delete a review</a>
                 </div>
             </div>
         {% empty %}
-            <p>Нет отзывов для этого фильма.</p>
+            <p>There're no reviews for this film</p>
         {% endfor %}
     </div>
 {% endblock %}

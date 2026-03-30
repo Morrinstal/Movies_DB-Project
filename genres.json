@@ -1,9 +1,9 @@
 
 [
-    {"model": "movies.genre", "pk": 1, "fields": {"name": "Комедия"}},
-    {"model": "movies.genre", "pk": 2, "fields": {"name": "Драма"}},
-    {"model": "movies.genre", "pk": 3, "fields": {"name": "Боевик"}},
-    {"model": "movies.genre", "pk": 4, "fields": {"name": "Фантастика"}},
-    {"model": "movies.genre", "pk": 5, "fields": {"name": "Триллер"}}
+    {"model": "movies.genre", "pk": 1, "fields": {"name": "Comedy"}},
+    {"model": "movies.genre", "pk": 2, "fields": {"name": "Drama"}},
+    {"model": "movies.genre", "pk": 3, "fields": {"name": "Action"}},
+    {"model": "movies.genre", "pk": 4, "fields": {"name": "Science fiction"}},
+    {"model": "movies.genre", "pk": 5, "fields": {"name": "Thriller"}}
 ]
 
